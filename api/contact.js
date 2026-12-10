@@ -24,20 +24,25 @@ export default async function handler(req, res) {
     });
   }
 
-  // Build recipient list
+  // Build recipient list: use the form's Sanity recipients when configured;
+  // only fall back to CONTACT_EMAIL if the form has no recipients of its own.
   let toAddresses = [];
-  
-  if (recipients && recipients.length > 0) {
-    toAddresses = recipients.filter(r => r && typeof r === 'string');
+
+  if (Array.isArray(recipients) && recipients.length > 0) {
+    toAddresses = [...new Set(
+      recipients
+        .filter(r => typeof r === 'string' && r.trim().length > 0)
+        .map(r => r.trim())
+    )];
   }
-  
-  const defaultEmail = process.env.CONTACT_EMAIL;
-  if (defaultEmail && !toAddresses.includes(defaultEmail)) {
-    toAddresses.push(defaultEmail);
+
+  if (toAddresses.length === 0 && process.env.CONTACT_EMAIL) {
+    toAddresses = [process.env.CONTACT_EMAIL.trim()];
   }
-  
+
   if (toAddresses.length === 0) {
-    toAddresses = ['ditmir@ukapfoundation.org'];
+    console.error(`No recipients configured for "${formName}" and CONTACT_EMAIL is not set.`);
+    return res.status(500).json({ success: false, message: 'Form recipient is not configured' });
   }
 
   // Microsoft 365 SMTP settings

@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "",
+    "SMTP_USER": "",
+    "SMTP_PASS": "",
+    "CONTACT_EMAIL": "",
+    "EDITOR_GUIDE_PASSWORD": ""
+  }
+}

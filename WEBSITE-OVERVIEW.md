@@ -15,7 +15,7 @@ The public website for the **UKAP Foundation** (UK Albanian Professionals Founda
 | Styling | Plain CSS, one file per component/page, global design tokens in `src/styles/index.css` (CSS custom properties). No CSS framework, no preprocessor |
 | Contact email | Express + Nodemailer server (local dev, `server/index.js`, port 3001) and a Vercel serverless function (`api/contact.js`) in production. Sends via Microsoft 365 SMTP; supports base64 file attachments |
 | Donations | Zeffy embedded form (third-party); ticketing via TicketTailor embeds |
-| Hosting | Vercel, single Vite project (SPA rewrite of all routes to `index.html`, `/api/*` to serverless functions — see `vercel.json`). Studio is hosted by Sanity (`npx sanity deploy`). Hidden editor guide at `/editor-guide` (password `EDITOR_GUIDE_PASSWORD`, see `middleware.js`). |
+| Hosting | Vercel, single Vite project (SPA rewrite of all routes to `index.html`, `/api/*` to serverless functions — see `vercel.json`). Studio is hosted by Sanity (`npx sanity deploy`). Moving to Azure Static Web Apps (see `docs/AZURE.md`, `azure-api/`, `public/staticwebapp.config.json`). Hidden editor guide at `/editor-guide` (password `EDITOR_GUIDE_PASSWORD`, see `middleware.js`). |
 
 ## Repository layout
 

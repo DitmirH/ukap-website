@@ -110,6 +110,20 @@ Untracked work-in-progress components (`AnnouncementBanner`, `AudiencePathways`,
   Shared GROQ fields live in `src/lib/eventQueries.js`.
 - CORS origins (sanity.io/manage → API) must include every domain the site runs on.
 
+## Deployment (Azure — in progress)
+
+Moving from Vercel to **Azure Static Web Apps** (paid by UKAP's Microsoft nonprofit grant). Full guide:
+**`docs/AZURE.md`**. Both hosts work from the same repo until the domain moves:
+- `.github/workflows/azure-static-web-apps.yml` builds + deploys two Static Web Apps — Development
+  (`VITE_SANITY_DATASET=development`, secret `AZURE_STATIC_WEB_APPS_API_TOKEN_DEV`, automatic on
+  push to `main`/`develop` + PR previews) and Production (`VITE_SANITY_DATASET=production`, secret
+  `AZURE_STATIC_WEB_APPS_API_TOKEN_PROD`, manual `workflow_dispatch` only). `AZURE_SWA=true` skips
+  the static guide copy.
+- `public/staticwebapp.config.json` — SPA fallback, `/editor-guide` → `/api/editor-guide`, Node 20.
+- `azure-api/` — Azure Functions: `contact` (wraps `api/contact.js`) and `editorGuide` (uses
+  `shared/editorGuide.js` + `studio/EDITOR-MANUAL.html`). `scripts/prepare.mjs` copies those into
+  `azure-api/src/shared/` (git-ignored) — edit the originals, never the copies.
+
 ## Deployment (Vercel)
 
 - Import as a **single Vite project** at the repo root. Do **not** use Vercel's "Services"

@@ -1,0 +1,38 @@
+{
+  "platform": {
+    "apiRuntime": "node:20"
+  },
+  "routes": [
+    {
+      "route": "/editor-guide",
+      "redirect": "/api/editor-guide",
+      "statusCode": 302
+    },
+    {
+      "route": "/editor-guide/*",
+      "redirect": "/api/editor-guide",
+      "statusCode": 302
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/api/*",
+      "/editor-guide",
+      "/editor-guide/*",
+      "/assets/*",
+      "/images/*",
+      "/brand/*",
+      "/fonts/*",
+      "*.{png,jpg,jpeg,gif,svg,webp,ico,css,js,json,txt,xml,pdf,woff,woff2}"
+    ]
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  },
+  "mimeTypes": {
+    ".woff2": "font/woff2",
+    ".woff": "font/woff"
+  }
+}
